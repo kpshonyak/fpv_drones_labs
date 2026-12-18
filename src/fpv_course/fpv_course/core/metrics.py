@@ -37,6 +37,11 @@ class MissionMetrics:
     max_point_error: Optional[float] = None
     point_errors: List[float] = field(default_factory=list)
     success: bool = False
+    failure_reason: str = ''
+    # планування всього маршруту на фінальній (повній) карті - для порівняння відступів
+    offline_length: Optional[float] = None
+    offline_expanded: Optional[int] = None
+    offline_planning_time: Optional[float] = None
     _last_position: Optional[Point] = field(default=None, repr=False)
 
     def add_position(self, p: Point) -> None:

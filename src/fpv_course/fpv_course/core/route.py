@@ -49,6 +49,10 @@ class RouteProgress:
     def current(self) -> Optional[Point]:
         return None if self.finished else self.targets[self.index]
 
+    def distance_to_current(self, position: Point) -> float:
+        target = self.current
+        return math.inf if target is None else point_error(position, target)
+
     def is_reached(self, position: Point) -> bool:
         target = self.current
         return target is not None and point_error(position, target) <= self.tolerance

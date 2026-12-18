@@ -64,3 +64,11 @@ def test_metrics_accumulate_and_csv(tmp_path):
     lines = path.read_text(encoding='utf-8').strip().splitlines()
     assert len(lines) == 3 and lines[0].startswith('experiment_id')
     assert '0.100;0.150' in lines[1] and '_last_position' not in lines[0]
+
+
+def test_distance_to_current():
+    route = RouteProgress([(3.0, 4.0), (0, 0)], tolerance=0.2)
+    assert route.distance_to_current((0, 0)) == pytest.approx(5.0)
+    route.mark_reached((3, 4))
+    route.mark_reached((0, 0))
+    assert route.distance_to_current((0, 0)) == math.inf

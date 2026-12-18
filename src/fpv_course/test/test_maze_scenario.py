@@ -71,3 +71,29 @@ def test_unknown_cells_can_be_obstacles():
                             PlanningConfig(safety_margin=0.0, unknown_as_obstacle=True)).result.success
     ok = plan_to_goal(g, planner, (0.15, 0.15), goal, PlanningConfig(safety_margin=0.0))
     assert ok.result.success and ok.length > 0
+
+
+def test_goal_outside_partial_map_is_planned_through_unknown(grid):
+    # видима зі старту частина лабіринту, як у Cartographer: x -1.3..10.2, y -1.3..7.3
+    r0, c0 = grid.world_to_cell(-1.3, -1.3)
+    r1, c1 = grid.world_to_cell(10.2, 7.3)
+    part = GridMap(grid.data[r0:r1, c0:c1].copy(), grid.resolution,
+                   grid.origin_x + c0 * grid.resolution,
+                   grid.origin_y + r0 * grid.resolution)
+    goal = (-5.1, -0.8)
+    assert not part.in_bounds(part.world_to_cell(*goal))
+    plan = plan_to_goal(part, AStarPlanner(), (0.0, 0.0), goal, PlanningConfig(safety_margin=0.8))
+    assert plan.result.success and plan.waypoints[-1] == goal
+
+
+def test_goal_slightly_inside_margin_gets_approach_zone():
+    import numpy as np
+    data = np.zeros((40, 40), dtype=int)
+    data[:, 30] = 100                      # стіна x = 3.0..3.1
+    g = GridMap(data, 0.1, 0.0, 0.0)
+    goal = (2.35, 2.0)                     # 0,65 м до стіни при відступі 0,8 м
+    plan = plan_to_goal(g, AStarPlanner(), (0.5, 2.0), goal, PlanningConfig(safety_margin=0.8))
+    assert plan.result.success and plan.goal_released
+    far = plan_to_goal(g, AStarPlanner(), (0.5, 2.0), (2.75, 2.0),
+                       PlanningConfig(safety_margin=0.8))   # 0,25 м - занадто близько
+    assert not far.result.success and far.result.message == 'goal cell is blocked'

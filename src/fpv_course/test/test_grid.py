@@ -48,3 +48,17 @@ def test_masks_and_bounds():
     assert g.occupied_mask(65).tolist() == [[False, True], [False, True]]
     assert g.unknown_mask().tolist() == [[False, False], [True, False]]
     assert g.in_bounds((1, 1)) and not g.in_bounds((2, 0)) and not g.in_bounds((0, -1))
+
+
+def test_expanded_to_include_keeps_data_and_world_positions():
+    g = GridMap(np.array([[0, 100], [0, 0]]), 0.5, 0.0, 0.0)
+    assert g.expanded_to_include([(0.2, 0.2)], padding=0.0) is g
+    e = g.expanded_to_include([(-1.2, 2.3)], padding=0.0)
+    assert e.origin_x <= -1.2 and e.origin_y == 0.0
+    padded = g.expanded_to_include([], padding=1.0)
+    assert (padded.width, padded.height) == (6, 6) and padded.origin_x == -1.0
+    assert e.in_bounds(e.world_to_cell(-1.2, 2.3))
+    r, c = e.world_to_cell(0.75, 0.25)          # колишня зайнята клітина
+    assert e.data[r, c] == 100
+    assert e.data[e.world_to_cell(-1.0, 2.0)] == -1   # нові клітини невідомі
+    assert e.height * e.resolution >= 2.3

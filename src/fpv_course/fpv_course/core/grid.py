@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Sequence, Tuple
+from typing import Iterable, Sequence, Tuple
 
 import numpy as np
 
@@ -74,3 +74,29 @@ class GridMap:
 
     def unknown_mask(self) -> np.ndarray:
         return self.data == UNKNOWN
+
+    def expanded_to_include(self, points: Iterable[Point], padding: float = 3.0) -> 'GridMap':
+        """Нова карта, доповнена невідомими клітинами навколо карти й точок.
+
+        Cartographer будує карту лише видимої частини лабіринту, а контрольна
+        точка може лежати за стіною, якої лідар ще не бачив. Поле padding
+        навколо дає планувальнику місце, щоб обійти ще не побачені стіни.
+        """
+        pts = list(points)
+        res = self.resolution
+        map_x1 = self.origin_x + self.width * res
+        map_y1 = self.origin_y + self.height * res
+        x_min = min([p[0] for p in pts] + [self.origin_x]) - padding
+        y_min = min([p[1] for p in pts] + [self.origin_y]) - padding
+        x_max = max([p[0] for p in pts] + [map_x1]) + padding
+        y_max = max([p[1] for p in pts] + [map_y1]) + padding
+        left = max(0, math.ceil((self.origin_x - x_min) / res - 1e-9))
+        bottom = max(0, math.ceil((self.origin_y - y_min) / res - 1e-9))
+        right = max(0, math.ceil((x_max - map_x1) / res - 1e-9))
+        top = max(0, math.ceil((y_max - map_y1) / res - 1e-9))
+        if not (left or bottom or right or top):
+            return self
+        data = np.full((self.height + bottom + top, self.width + left + right),
+                       UNKNOWN, dtype=np.int16)
+        data[bottom:bottom + self.height, left:left + self.width] = self.data
+        return GridMap(data, res, self.origin_x - left * res, self.origin_y - bottom * res)

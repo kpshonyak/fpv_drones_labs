@@ -13,6 +13,8 @@ setup(
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/config', glob('config/*.yaml')),
         ('share/' + package_name + '/config/experiments', glob('config/experiments/*.yaml')),
+        ('share/' + package_name + '/config/cartographer', glob('config/cartographer/*.lua')),
+        ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -21,5 +23,8 @@ setup(
     description='Course project, variant 43',
     license='Apache-2.0',
     extras_require={'test': ['pytest', 'pytest-cov']},
-    entry_points={'console_scripts': []},   # вузли додамо на наступному етапі
+    entry_points={'console_scripts': [
+        'mission = fpv_course.mission.main:main',
+        'safety_monitor = fpv_course.safety.safety_monitor_node:main',
+    ]},
 )
