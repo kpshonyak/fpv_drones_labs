@@ -1,0 +1,5 @@
+# Експеримент Т5: змінюється лише безпечний відступ.
+/**:
+  ros__parameters:
+    safety_margin: 0.9
+    experiment_id: "margin_0.9"

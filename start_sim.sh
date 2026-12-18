@@ -11,7 +11,8 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 sleep 1
 
 # Службові файли SITL (mav.parm, eeprom.bin, mav.tlog) лишаються тут, а не в проєкті
+export LIBGL_ALWAYS_SOFTWARE=1
 mkdir -p "$HOME/sim_run" && cd "$HOME/sim_run" || exit 1
 
 source "$DIR/setup.sh" || exit 1
-ros2 launch ardupilot_gz_bringup "${LAUNCH_NAME}.launch.py"
+ros2 launch ardupilot_gz_bringup "${LAUNCH_NAME}.launch.py" "${@:2}"

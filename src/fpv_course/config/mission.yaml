@@ -1,0 +1,39 @@
+# Параметри місії, варіант 43. Змінюються без зміни коду (NFR-2).
+/**:
+  ros__parameters:
+    # --- маршрут R01, зміщення від старту: ціль = старт - (dx; dy), м ---
+    # Точки P1, P2, P4, P5 зсунуто на 0,5 м від стін (обґрунтування в записці).
+    route_original_dx: [4.6, 6.4, 8.2, 6.4, 4.6]
+    route_original_dy: [0.8, 1.4, 0.5, -0.4, -1.4]
+    route_dx: [5.1, 5.9, 8.2, 5.9, 5.1]
+    route_dy: [0.8, 1.4, 0.5, -0.4, -1.4]
+    goal_tolerance: 0.20          # м
+
+    # --- планування (алгоритм B) ---
+    planner_heuristic: "diagonal"
+    planner_connectivity: 8
+    planner_weight: 1.0
+    safety_margin: 0.8            # м, базовий; досліджуваний параметр
+    smoothing: "until_stable"     # off | once | until_stable
+    occupied_threshold: 65        # значення OccupancyGrid, з якого клітина зайнята
+    unknown_as_obstacle: false
+    unknown_penalty: 2.0
+    start_release_radius: 0.5     # м
+
+    # --- рух ---
+    takeoff_altitude: 1.5         # м
+    max_speed: 0.8                # м/с, базова гранична швидкість
+    speed_gain: 0.5               # 1/с, v = min(max_speed, gain * відстань)
+    control_period: 0.1           # с
+
+    # --- безпека й тайм-аути ---
+    critical_distance: 0.35       # м, зупинка за LiDAR (FR-10)
+    data_timeout: 2.0             # с, без одометрії/LiDAR/карти -> безпечний стан
+    replan_timeout: 10.0          # с, на пошук нового шляху
+    takeoff_timeout: 60.0         # с
+    segment_timeout: 180.0        # с, на одну ділянку
+    mission_timeout: 900.0        # с, на всю місію
+
+    # --- журнал ---
+    experiment_id: "base_m0.8"
+    results_file: "results/experiments.csv"
