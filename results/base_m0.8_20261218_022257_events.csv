@@ -1,0 +1,18 @@
+t,event,details
+1.13,state,PREARM_CHECK
+1.24,state,SETTING_GUIDED
+1.33,state,ARMING
+1.45,state,TAKING_OFF
+1.53,waypoint,P1 -5.100 -0.800
+1.53,waypoint,P2 -5.900 -1.400
+1.53,waypoint,P3 -8.200 -0.500
+1.53,waypoint,P4 -5.900 0.400
+1.53,waypoint,P5 -5.100 1.400
+1.54,state,CLIMBING
+9.03,state,PLANNING
+19.84,failsafe,no path to P1: start or goal outside the map
+19.84,state,FAILSAFE
+20.93,state,LANDING
+21.03,state,WAITING_FOR_LANDING
+26.63,state,FINISHED
+26.64,finished,success=False

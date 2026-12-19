@@ -20,11 +20,13 @@ def nodes(context):
     experiment = LaunchConfiguration('experiment').perform(context)
     if experiment:
         params.append(os.path.join(share, 'config', 'experiments', experiment + '.yaml'))
+    tag = LaunchConfiguration('tag').perform(context)
+    mission_params = params + ([{'experiment_tag': tag}] if tag else [])
 
     safety = Node(package='fpv_course', executable='safety_monitor',
                   name='safety_monitor', parameters=params, output='screen')
     mission = Node(package='fpv_course', executable='mission',
-                   name='mission', parameters=params, output='screen')
+                   name='mission', parameters=mission_params, output='screen')
     # місія завершилась (посадка або помилка) -> зупиняємо й монітор безпеки
     stop_all = RegisterEventHandler(OnProcessExit(
         target_action=mission, on_exit=[EmitEvent(event=Shutdown(reason='mission finished'))]))
@@ -35,5 +37,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('experiment', default_value='',
                               description='файл з config/experiments без .yaml'),
+        DeclareLaunchArgument('tag', default_value='',
+                              description='позначка запуску: static, dynamic, static_dynamic'),
         OpaqueFunction(function=nodes),
     ])

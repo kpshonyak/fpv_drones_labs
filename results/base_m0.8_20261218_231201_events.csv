@@ -1,0 +1,76 @@
+t,event,details
+1.94,state,PREARM_CHECK
+14.44,state,SETTING_GUIDED
+14.56,state,ARMING
+14.65,state,TAKING_OFF
+14.74,waypoint,P1 -5.100 -0.800
+14.74,waypoint,P2 -5.900 -1.400
+14.74,waypoint,P3 -8.200 -0.500
+14.74,waypoint,P4 -5.900 0.400
+14.74,waypoint,P5 -5.100 1.400
+14.75,state,CLIMBING
+23.74,state,PLANNING
+24.00,plan_frames,odom_frame=odom tf=(-0.015;-0.017;0.04deg) start_map=(-0.01;-0.02) goal_map=(-5.11;-0.82) result=ok
+24.00,state,FOLLOWING
+31.94,replan,map changed: current path is blocked
+31.95,state,PLANNING
+32.20,plan_frames,odom_frame=odom tf=(0.000;0.000;0.00deg) start_map=(1.66;3.46) goal_map=(-5.10;-0.80) result=ok
+32.20,state,FOLLOWING
+34.94,replan,map changed: current path is blocked
+34.94,state,PLANNING
+35.27,plan_frames,odom_frame=odom tf=(-0.026;-0.027;-0.03deg) start_map=(1.75;4.01) goal_map=(-5.13;-0.83) result=ok
+35.28,state,FOLLOWING
+49.95,replan,map changed: current path is blocked
+49.95,state,PLANNING
+50.18,plan_frames,odom_frame=odom tf=(-0.006;-0.039;0.12deg) start_map=(-0.79;7.72) goal_map=(-5.10;-0.85) result=ok
+50.19,state,FOLLOWING
+51.95,replan,map changed: current path is blocked
+51.95,state,PLANNING
+52.13,plan_frames,odom_frame=odom tf=(0.001;-0.037;0.12deg) start_map=(-1.12;7.75) goal_map=(-5.10;-0.85) result=ok
+52.13,state,FOLLOWING
+52.95,replan,map changed: current path is blocked
+52.95,state,PLANNING
+53.11,plan_frames,odom_frame=odom tf=(-0.003;-0.036;0.14deg) start_map=(-1.22;7.77) goal_map=(-5.10;-0.85) result=ok
+53.11,state,FOLLOWING
+55.95,replan,map changed: current path is blocked
+55.95,state,PLANNING
+56.10,plan_frames,odom_frame=odom tf=(-0.006;-0.035;0.09deg) start_map=(-1.57;7.63) goal_map=(-5.11;-0.84) result=ok
+56.11,state,FOLLOWING
+56.95,replan,map changed: current path is blocked
+56.95,state,PLANNING
+57.14,plan_frames,odom_frame=odom tf=(-0.014;-0.038;0.11deg) start_map=(-1.68;7.53) goal_map=(-5.11;-0.85) result=ok
+57.14,state,FOLLOWING
+67.95,replan,map changed: current path is blocked
+67.95,state,PLANNING
+68.06,plan_frames,odom_frame=odom tf=(-0.030;-0.041;0.04deg) start_map=(-4.76;4.18) goal_map=(-5.13;-0.84) result=ok
+68.06,state,FOLLOWING
+81.04,state,HOLDING
+83.05,waypoint_reached,"P1 reached: target (-5.10; -0.80), actual (-5.10; -0.77), error 0.032 m"
+83.05,state,PLANNING
+83.16,plan_frames,odom_frame=odom tf=(-0.024;-0.058;-0.03deg) start_map=(-5.12;-0.82) goal_map=(-5.92;-1.45) result=ok
+83.17,state,FOLLOWING
+89.04,state,HOLDING
+91.04,waypoint_reached,"P2 reached: target (-5.90; -1.40), actual (-5.88; -1.38), error 0.031 m"
+91.04,state,PLANNING
+91.45,plan_frames,odom_frame=odom tf=(-0.033;-0.056;0.01deg) start_map=(-5.91;-1.44) goal_map=(-8.23;-0.56) result=ok
+91.45,state,FOLLOWING
+109.95,replan,map changed: current path is blocked
+109.95,state,PLANNING
+110.20,plan_frames,odom_frame=odom tf=(-0.055;-0.054;0.02deg) start_map=(-6.34;7.50) goal_map=(-8.25;-0.56) result=ok
+110.20,state,FOLLOWING
+136.44,state,HOLDING
+138.44,waypoint_reached,"P3 reached: target (-8.20; -0.50), actual (-8.20; -0.47), error 0.031 m"
+138.44,state,PLANNING
+138.64,plan_frames,odom_frame=odom tf=(-0.000;-0.000;-0.00deg) start_map=(-8.20;-0.47) goal_map=(-5.90;0.40) result=ok
+138.65,state,FOLLOWING
+180.96,state,HOLDING
+183.04,waypoint_reached,"P4 reached: target (-5.90; 0.40), actual (-5.90; 0.43), error 0.031 m"
+183.04,state,PLANNING
+183.17,plan_frames,odom_frame=odom tf=(-0.051;-0.076;0.06deg) start_map=(-5.95;0.35) goal_map=(-5.15;1.32) result=ok
+183.17,state,FOLLOWING
+189.14,state,HOLDING
+191.14,waypoint_reached,"P5 reached: target (-5.10; 1.40), actual (-5.12; 1.39), error 0.024 m"
+191.14,state,LANDING
+191.26,state,WAITING_FOR_LANDING
+197.45,state,FINISHED
+197.92,finished,success=True

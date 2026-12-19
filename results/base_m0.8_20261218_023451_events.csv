@@ -1,0 +1,66 @@
+t,event,details
+2.42,state,PREARM_CHECK
+10.73,state,SETTING_GUIDED
+10.82,state,ARMING
+10.92,state,TAKING_OFF
+11.02,waypoint,P1 -5.100 -0.800
+11.02,waypoint,P2 -5.900 -1.400
+11.02,waypoint,P3 -8.200 -0.500
+11.02,waypoint,P4 -5.900 0.400
+11.02,waypoint,P5 -5.100 1.400
+11.02,state,CLIMBING
+18.52,state,PLANNING
+18.74,state,FOLLOWING
+27.22,replan,map changed: current path is blocked
+27.22,state,PLANNING
+27.41,state,FOLLOWING
+28.22,replan,map changed: current path is blocked
+28.22,state,PLANNING
+28.47,state,FOLLOWING
+29.22,replan,map changed: current path is blocked
+29.22,state,PLANNING
+29.48,state,FOLLOWING
+42.23,replan,map changed: current path is blocked
+42.23,state,PLANNING
+42.40,state,FOLLOWING
+43.22,replan,map changed: current path is blocked
+43.22,state,PLANNING
+43.37,state,FOLLOWING
+49.23,replan,map changed: current path is blocked
+49.23,state,PLANNING
+49.37,state,FOLLOWING
+51.23,replan,map changed: current path is blocked
+51.23,state,PLANNING
+51.36,state,FOLLOWING
+52.23,replan,map changed: current path is blocked
+52.23,state,PLANNING
+52.39,state,FOLLOWING
+72.23,state,HOLDING
+74.22,waypoint_reached,"P1 reached: target (-5.10; -0.80), actual (-5.10; -0.77), error 0.030 m"
+74.22,state,PLANNING
+74.34,state,FOLLOWING
+79.42,state,HOLDING
+81.52,waypoint_reached,"P2 reached: target (-5.90; -1.40), actual (-5.88; -1.38), error 0.031 m"
+81.52,state,PLANNING
+81.68,state,FOLLOWING
+83.23,replan,map changed: current path is blocked
+83.23,state,PLANNING
+83.50,state,FOLLOWING
+88.23,replan,map changed: current path is blocked
+88.23,state,PLANNING
+88.36,state,FOLLOWING
+90.23,replan,map changed: current path is blocked
+90.23,state,PLANNING
+90.36,state,FOLLOWING
+91.23,replan,map changed: current path is blocked
+91.23,state,PLANNING
+91.48,goal_released,P3 is closer than the safety margin to an obstacle on the real map; approach zone 0.3 m opened
+91.49,state,FOLLOWING
+94.23,replan,map changed: current path is blocked
+94.23,state,PLANNING
+104.83,failsafe,no path to P3: goal cell is blocked
+104.83,state,FAILSAFE
+105.92,state,LANDING
+106.02,state,WAITING_FOR_LANDING
+111.42,state,FINISHED
+111.55,finished,success=False

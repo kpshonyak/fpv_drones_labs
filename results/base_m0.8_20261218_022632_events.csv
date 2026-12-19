@@ -1,0 +1,57 @@
+t,event,details
+0.42,state,PREARM_CHECK
+10.93,state,SETTING_GUIDED
+11.03,state,ARMING
+11.13,state,TAKING_OFF
+11.23,waypoint,P1 -5.100 -0.800
+11.23,waypoint,P2 -5.900 -1.400
+11.23,waypoint,P3 -8.200 -0.500
+11.23,waypoint,P4 -5.900 0.400
+11.23,waypoint,P5 -5.100 1.400
+11.24,state,CLIMBING
+18.82,state,PLANNING
+19.06,state,FOLLOWING
+29.33,replan,map changed: current path is blocked
+29.33,state,PLANNING
+29.60,state,FOLLOWING
+40.33,replan,map changed: current path is blocked
+40.33,state,PLANNING
+40.55,state,FOLLOWING
+43.33,replan,map changed: current path is blocked
+43.33,state,PLANNING
+43.52,state,FOLLOWING
+44.33,replan,map changed: current path is blocked
+44.33,state,PLANNING
+44.49,state,FOLLOWING
+49.33,replan,map changed: current path is blocked
+49.33,state,PLANNING
+49.48,state,FOLLOWING
+50.33,replan,map changed: current path is blocked
+50.33,state,PLANNING
+50.49,state,FOLLOWING
+70.22,state,HOLDING
+72.32,waypoint_reached,"P1 reached: target (-5.10; -0.80), actual (-5.10; -0.77), error 0.029 m"
+72.32,state,PLANNING
+72.45,state,FOLLOWING
+77.42,state,HOLDING
+79.42,waypoint_reached,"P2 reached: target (-5.90; -1.40), actual (-5.88; -1.38), error 0.033 m"
+79.42,state,PLANNING
+79.77,state,FOLLOWING
+96.34,replan,map changed: current path is blocked
+96.34,state,PLANNING
+96.53,state,FOLLOWING
+104.34,replan,map changed: current path is blocked
+104.34,state,PLANNING
+104.48,state,FOLLOWING
+120.22,state,HOLDING
+122.22,waypoint_reached,"P3 reached: target (-8.20; -0.50), actual (-8.18; -0.46), error 0.039 m"
+122.22,state,PLANNING
+122.36,state,FOLLOWING
+124.33,replan,map changed: current path is blocked
+124.33,state,PLANNING
+135.04,failsafe,no path to P4: goal cell is blocked
+135.04,state,FAILSAFE
+136.12,state,LANDING
+136.23,state,WAITING_FOR_LANDING
+141.62,state,FINISHED
+141.69,finished,success=False

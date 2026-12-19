@@ -62,6 +62,7 @@ PARAMETERS = {
     'close_obstacle_grace': 3.0,
     'map_frame': 'map',
     'experiment_id': 'base_m0.8',
+    'experiment_tag': '',
     'results_dir': 'results',
 }
 
@@ -76,6 +77,8 @@ class MissionNode(Node):
             self.declare_parameter(name, default)
         self.p = {name: self.get_parameter(name).value for name in PARAMETERS}
         p = self.p
+        if p['experiment_tag']:        # напр. margin_0.8_static_dynamic
+            p['experiment_id'] = f"{p['experiment_id']}_{p['experiment_tag']}"
 
         self.state = MissionState.WAITING_FOR_SYSTEM
         self.state_entered_at = time.monotonic()
@@ -108,6 +111,7 @@ class MissionNode(Node):
         self.hold_started_at: Optional[float] = None
         self.failsafe_started_at: Optional[float] = None
         self.path_tf = (0.0, 0.0, 0.0)
+        self.plan_started_at = 0.0
 
         self.planner = AStarPlanner(p['planner_heuristic'], p['planner_connectivity'],
                                     p['planner_weight'])
@@ -176,6 +180,8 @@ class MissionNode(Node):
 
     # ------------------------------------------------------------ main loop
     def control_loop(self) -> None:
+        if self.state in (MissionState.FINISHED, MissionState.ERROR):
+            return                  # NFR-4: після завершення нічого не надсилаємо
         now = time.monotonic()
         if self.state in AIRBORNE_STATES:
             problem = self.airborne_problem(now)
@@ -277,6 +283,8 @@ class MissionNode(Node):
         return self.odometry.header.frame_id if self.odometry else ''
 
     def plan_to_current_target(self) -> PlannedPath:
+        # час планування (таблиця 7): від наявних карти й цілі до публікації шляху
+        self.plan_started_at = time.perf_counter()
         tf = self.frames.odom_to_map(self.odometry)
         start_m, goal_m = self.frames.to_map(tf, [self.position_xy(), self.route.current])
         plan = plan_to_goal(self.grid, self.planner, start_m, goal_m, self.planning_cfg)
@@ -293,17 +301,6 @@ class MissionNode(Node):
         self.follower.set_path(waypoints_odom)
         self.checked_map_version = self.map_version
         r = plan.result
-        if not self.replanning:          # метрики початкового маршруту планувальника
-            self.metrics.planned_length += plan.length
-            self.metrics.planning_time += r.planning_time
-            self.metrics.expanded_cells += r.expanded
-            self.metrics.straight_moves += plan.straight_moves
-            self.metrics.diagonal_moves += plan.diagonal_moves
-            self.metrics.turns += plan.turns
-        self.get_logger().info(
-            f'{reason} path to P{self.route.index + 1}: {plan.length:.2f} m, '
-            f'{len(plan.waypoints)} vertices, expanded {r.expanded}, '
-            f'{r.planning_time * 1000:.0f} ms')
         if plan.goal_released:
             warn = (f'P{self.route.index + 1} is closer than the safety margin to an obstacle '
                     f'on the real map; approach zone {self.p["goal_release_radius"]} m opened')
@@ -311,6 +308,18 @@ class MissionNode(Node):
             self.recorder.event('goal_released', warn)
         self.recorder.path(reason, self.route.index, plan.waypoints)
         self.publish_path(plan.waypoints)
+        planning_time = time.perf_counter() - self.plan_started_at
+        if not self.replanning:          # метрики початкового маршруту планувальника
+            self.metrics.planned_length += plan.length
+            self.metrics.planning_time += planning_time
+            self.metrics.expanded_cells += r.expanded
+            self.metrics.straight_moves += plan.straight_moves
+            self.metrics.diagonal_moves += plan.diagonal_moves
+            self.metrics.turns += plan.turns
+        self.get_logger().info(
+            f'{reason} path to P{self.route.index + 1}: {plan.length:.2f} m, '
+            f'{len(plan.waypoints)} vertices, expanded {r.expanded}, '
+            f'{planning_time * 1000:.0f} ms (A* search {r.planning_time * 1000:.0f} ms)')
         self.replanning = False
 
     def publish_path(self, points_map) -> None:
@@ -392,13 +401,14 @@ class MissionNode(Node):
             length = expanded = 0
             spent = 0.0
             for a, b in zip(pts, pts[1:]):
+                t0 = time.perf_counter()
                 plan = plan_to_goal(self.grid, self.planner, a, b, self.planning_cfg)
+                spent += time.perf_counter() - t0
                 if not plan.result.success:
                     self.get_logger().warn(f'Offline plan failed: {plan.result.message}')
                     return
                 length += plan.length
                 expanded += plan.result.expanded
-                spent += plan.result.planning_time
             self.metrics.offline_length = length
             self.metrics.offline_expanded = expanded
             self.metrics.offline_planning_time = spent
